@@ -1,0 +1,51 @@
+# INFORME — arbol-ecuaciones v1.0.0
+
+## Resumen ejecutivo
+
+Se ha construido e implementado el proyecto **arbol-ecuaciones v1.0.0** para Reox Lab siguiendo íntegramente [TAREA.md](TAREA.md) y [SPEC.md](SPEC.md): un árbol de Navidad en formato vertical (`1080×1920`, `30 fps`, `45,0 s` exactos) formado por **56 ecuaciones matemáticas verdaderas** verificadas simbólica y numéricamente antes de encenderse, sobre paleta oficial carbón `#131315`, dorado `#CCA757` y vino `#80001E`.
+
+---
+
+## Verificación matemática y pruebas
+
+- **Comando ejecutado:** `.venv/bin/pytest -v`
+- **Resultado:** **`62 passed`** en `2.65 s` (0 fallos, 0 saltos).
+  - [tests/test_ecuaciones.py](tests/test_ecuaciones.py): `58` pruebas (`56` ecuaciones verificadas individualmente + invariantes del catálogo + consistencia de [datos/mediciones.json](datos/mediciones.json)).
+  - [tests/test_renderizador.py](tests/test_renderizador.py): `4` pruebas (disposición sin solapes y tamaño `≥ 18 px`, cronograma y fases, analizador `^{...}/_{...}`, y renderizado de fotogramas clave).
+- **Cifras medidas reales ([datos/mediciones.json](datos/mediciones.json)):**
+  - Ecuaciones verificadas: **`56 / 56`** (`50` en `11` filas de copa + `6` en `2` filas de tronco).
+  - Error relativo máximo en identidades exactas (`53` ecuaciones, tolerancia `1e-9`): **`2.172e-13`**.
+  - Error relativo máximo en series infinitas truncadas (`3` ecuaciones con `N = 1 000 000` términos, cota declarada `2e-6`): **`6.079e-07`**.
+  - Error relativo máximo global: **`6.079e-07`** (mostrado en pantalla en el veredicto como `6.08 × 10^{-7}`).
+
+---
+
+## Verificación tipográfica y visual
+
+- **Tipografía declarada:** `Montserrat` (`/home/rixuko/.fonts/Montserrat-Variable.ttf`, disponible en el sistema usando pesos `Medium`, `SemiBold`, `Bold`, `ExtraBold`).
+  - Para los `6` glifos matemáticos ausentes en la tabla `cmap` de Montserrat (`φ`, `θ`, `Σ`, `⁺`, `⁻`, `∈`), [src/tipografia.py](src/tipografia.py) aplica respaldo automático por carácter hacia `DejaVu Sans` (`DejaVuSans.ttf` / `DejaVuSans-Bold.ttf`).
+  - Bloque de código (`20–24 s`) renderizado con `DejaVu Sans Mono Bold` (`34 px`, `5` líneas).
+- **Inspección visual de fotogramas y portada:**
+  - Se inspeccionaron fotogramas de todas las fases (`t = 1,5 s`, `6,0 s`, `15,0 s`, `22,0 s`, `30,0 s`, `37,5 s`, `40,5 s`, `43,5 s`) y la portada final [video/arbol-ecuaciones-portada.png](video/arbol-ecuaciones-portada.png).
+  - Confirmado: todas las ecuaciones se leen sin solapes ni cuadros faltantes, cabecera con [assets/logo-v2.png](assets/logo-v2.png) desde el fotograma `0`, pastilla `Simulado con Python`, una cifra por plano en veredicto, tarjeta `@reoxlab` + `Ciencia y tecnología sin humo` exclusivamente en `42–45 s`, y sin leyenda de crédito al autor.
+
+---
+
+## Verificación del vídeo y audio
+
+| Parámetro | Resultado medido (`ffprobe` / `md5sum`) | Requisito |
+| --- | --- | --- |
+| Archivo MP4 | `video/arbol-ecuaciones-9x16-v100.mp4` (`4 712 249` bytes) | Sí |
+| Duración exacta | `45.000000 s` (`1350` fotogramas) | `45,0 s` exactos |
+| Resolución y píxeles | `1080×1920`, `yuv420p`, `H.264 High` | `1080×1920` |
+| Tasa de cuadros | `30/1` (`30 fps`) | `30 fps` |
+| Pista de audio | `AAC LC`, `48000 Hz`, `2` canales (`stereo`), `45.000000 s` | Estéreo `48 kHz` |
+| Nivel de audio | `mean_volume: -16.3 dB`, `max_volume: -0.9 dB` (desde `~/musica-reoxlab/reoxlab-tema-epica-45s-norm.wav`, sin modificar el WAV) | Tema épico CC0 |
+| MD5 del vídeo MP4 | `ba90298008b4d4ad36e6389cc6f8100e` | Registrado |
+| Portada (`t = 30,0 s`) | `video/arbol-ecuaciones-portada.png` (`435 803` bytes, MD5 `d325800a93083174512620b238250579`) | Fotograma `t = 30 s` |
+
+---
+
+## Estado de Git y remotos (rama `dev`)
+
+- Pendiente de confirmar `push` a `origin` y `github` en este paso.

@@ -1,0 +1,20 @@
+[project]
+name = "arbol-ecuaciones"
+version = "1.0.0"
+description = "Árbol de Navidad dibujado con 56 ecuaciones matemáticas verificadas simbólica y numéricamente en Python."
+requires-python = ">=3.11"
+dependencies = [
+    "pillow>=11.0.0",
+    "numpy>=2.0.0",
+    "sympy>=1.13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "fonttools>=4.50.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
