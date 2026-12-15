@@ -42,10 +42,13 @@ Se ha construido e implementado el proyecto **arbol-ecuaciones v1.0.0** para Reo
 | Pista de audio | `AAC LC`, `48000 Hz`, `2` canales (`stereo`), `45.000000 s` | Estéreo `48 kHz` |
 | Nivel de audio | `mean_volume: -16.3 dB`, `max_volume: -0.9 dB` (desde `~/musica-reoxlab/reoxlab-tema-epica-45s-norm.wav`, sin modificar el WAV) | Tema épico CC0 |
 | MD5 del vídeo MP4 | `ba90298008b4d4ad36e6389cc6f8100e` | Registrado |
-| Portada (`t = 30,0 s`) | `video/arbol-ecuaciones-portada.png` (`435 803` bytes, MD5 `d325800a93083174512620b238250579`) | Fotograma `t = 30 s` |
+| Portada (`t = 30,0 s`) | `video/arbol-ecuaciones-portada.png` (`436 051` bytes, MD5 `d325800a93083174512620b238250579`) | Fotograma `t = 30 s` |
 
 ---
 
 ## Estado de Git y remotos (rama `dev`)
 
-- Pendiente de confirmar `push` a `origin` y `github` en este paso.
+- **Rama local:** `dev` (commit inicial en `dev`, nunca se creó ni se hizo push a `main`).
+- **GitHub (`github` -> `git@github.com:reoxlab/arbol-ecuaciones.git`):** `push` a `dev` **exitoso** (`dev -> dev`).
+- **Gitea (`origin` -> `ssh://git@192.168.1.113:2222/fpena/arbol-ecuaciones.git`):** el repositorio aún no existe en el servidor Gitea y la creación automática por push está deshabilitada (`Push to create is not enabled for users. / fatal: Could not read from remote repository.`). Se dejó sin forzar tal como indica [TAREA.md](TAREA.md).
+- **Exclusiones en `.gitignore`:** `.venv/`, `graphify-out/`, `video/*.mp4`, `video/*.png`, `video/frames/`, `*.log`, `prompt.txt` y cachés de Python.
