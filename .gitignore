@@ -10,7 +10,7 @@ htmlcov/
 # Artefactos y salidas de herramientas
 graphify-out/
 *.log
-prompt.txt
+prompt*.txt
 
 # Artefactos pesados generados (render de vídeo y fotogramas)
 video/*.mp4

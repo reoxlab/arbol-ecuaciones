@@ -116,7 +116,7 @@ def test_renderizado_fotogramas_fases() -> None:
     logo = _preparar_logo_circular(Path(RUTA_LOGO_DEFECTO), 82)
     error_txt = formatear_error_cientifico(6.079e-7)
 
-    for t in (0.0, 6.0, 15.0, 22.0, 30.0, 37.5, 40.5, 43.5):
+    for t in (0.0, 1.5, 6.0, 15.0, 22.0, 25.5, 30.0, 37.5, 40.5, 43.5):
         idx = int(round(t * FPS))
         img = renderizar_fotograma(idx, nodos, fondo, logo, error_txt)
         assert img.size == (ANCHO, ALTO)

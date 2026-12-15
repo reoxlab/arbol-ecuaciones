@@ -77,7 +77,7 @@ def main() -> None:
 
     if args.muestras:
         rutas = generar_muestras_fotogramas(
-            [1.5, 6.0, 15.0, 22.0, 30.0, 37.5, 40.5, 43.5],
+            [1.5, 6.0, 15.0, 22.0, 25.5, 30.0, 37.5, 40.5, 43.5],
             Path("video/frames"),
         )
         print("Muestras generadas:", [str(r) for r in rutas])

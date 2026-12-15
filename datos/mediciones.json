@@ -1,7 +1,7 @@
 {
   "proyecto": "arbol-ecuaciones",
   "version": "1.0.0",
-  "fecha_verificacion_utc": "2026-12-15T20:28:23Z",
+  "fecha_verificacion_utc": "2026-12-15T20:36:35Z",
   "total_ecuaciones": 56,
   "ecuaciones_verificadas": 56,
   "todas_verificadas": true,
@@ -621,14 +621,14 @@
     },
     {
       "id": 56,
-      "texto": "Γ(5) = 24",
-      "nombre": "Función Gamma en entero positivo",
+      "texto": "45² + 1 = 2026",
+      "nombre": "Año 2026 como cuadrado más uno",
       "categoria": "identidad_exacta",
       "valida_simbolica": true,
       "valida_numerica": true,
       "error_relativo": 0.0,
       "tolerancia_declarada": 1e-09,
-      "detalle": "SymPy gamma(5)=24 y math.gamma(5.0)"
+      "detalle": "SymPy 45²+1=2026 y aritmética exacta"
     }
   ]
 }

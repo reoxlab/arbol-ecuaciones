@@ -5,7 +5,7 @@ Simulación y renderizado vertical (`1080×1920`, `30 fps`, `45,0 s`) para Reox 
 ## Método y arquitectura
 
 1. **Catálogo y doble verificación ([src/ecuaciones.py](src/ecuaciones.py))**:
-   - **56 ecuaciones únicas** organizadas en 11 filas de copa (`50` ecuaciones en 3 niveles crecientes) y 2 filas de tronco (`6` ecuaciones).
+   - **56 ecuaciones únicas** organizadas en 11 filas de copa (`50` ecuaciones en 3 niveles crecientes, coronadas por la estrella con `e^{iπ} + 1 = 0` en dorado) y 2 filas de tronco (`6` ecuaciones, cerrando con `45² + 1 = 2026`).
    - Cada ecuación pasa dos comprobaciones independientes antes de encenderse:
      - **Simbólica** con `SymPy` (`simplify`, `trigsimp`, `expand`, `Sum.doit()`, `integrate`).
      - **Numérica** en doble precisión (`float64` / complejo IEEE-754, cuadratura de Simpson `O(h⁴)` o sumas parciales vectorizadas con `NumPy` de `N = 1 000 000` términos).
@@ -17,6 +17,7 @@ Simulación y renderizado vertical (`1080×1920`, `30 fps`, `45,0 s`) para Reox 
    - Paleta Reox Lab: carbón `#131315`, dorado `#CCA757` y vino `#80001E`.
    - Tipografía principal `Montserrat` (fuente variable local) con respaldo automático por glifo a `DejaVu Sans` para símbolos matemáticos (`φ`, `Σ`, etc.) y `DejaVu Sans Mono` para el fragmento de código.
    - Canalización directa de `1350` fotogramas RGB hacia `FFmpeg` junto al tema musical CC0 variante épica (`~/musica-reoxlab/reoxlab-tema-epica-45s-norm.wav`, estéreo `48 kHz`) sin alterar el audio original.
+   - Narrativa en esqueleto maestro: gancho `0–3 s` con promesa inicial (`56 ecuaciones, todas verdaderas`), desarrollo `3–24 s` con fragmento real de verificación (`20–24 s`), bucle abierto al entrar al cierre del árbol (`24 s`, `Falta una especial: la del tronco`), veredicto (`36–42 s`) que cumple la promesa con `56/56 verificadas` y error máximo en planos separados, y tarjeta `@reoxlab` solo en `42–45 s`.
 
 ## Cifras medidas
 

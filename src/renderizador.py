@@ -171,8 +171,14 @@ def calcular_disposicion_arbol(catalogo: list[Ecuacion] | None = None) -> list[N
     for fila_idx in sorted(filas.keys()):
         eqs_fila = filas[fila_idx]
         es_tronco = eqs_fila[0].parte == "tronco"
-        cy = 1650.0 + (fila_idx - 11) * 95.0 if es_tronco else 510.0 + fila_idx * 102.0
-        ancho_max_fila = 640.0 if es_tronco else 976.0
+        if es_tronco:
+            cy = 1650.0 + (fila_idx - 11) * 95.0
+        elif fila_idx == 0:
+            # La fila 0 forma una sola insignia dorada junto a la estrella de la cima.
+            cy = 496.0
+        else:
+            cy = 510.0 + fila_idx * 102.0
+        ancho_max_fila = 576.0 if es_tronco else 976.0
         gap = 14.0 if len(eqs_fila) <= 5 else 10.0
         tam = tamanos_base_fila.get(fila_idx, 21)
 
@@ -449,23 +455,23 @@ def _dibujar_banner_fase(
     draw = ImageDraw.Draw(canvas)
 
     if t < 3.0:
-        # 0–3 s: Gancho breve sin código ni contadores competidores.
+        # 0–3 s: Gancho breve con promesa de la cifra final mientras el árbol empieza a encenderse.
         dibujar_texto_plano(
             draw,
             (ANCHO / 2.0, 248),
-            "¿Cuántas ecuaciones verdaderas",
-            39,
-            COLOR_MARFIL,
-            peso="Bold",
+            "56 ecuaciones, todas verdaderas",
+            38,
+            COLOR_DORADO_BRILLO,
+            peso="ExtraBold",
             anchor="mm",
         )
         dibujar_texto_plano(
             draw,
             (ANCHO / 2.0, 302),
-            "caben en este árbol?",
-            39,
-            COLOR_DORADO_BRILLO,
-            peso="ExtraBold",
+            "¿Pasarán todas la prueba?",
+            34,
+            COLOR_MARFIL,
+            peso="Bold",
             anchor="mm",
         )
     elif t < 10.0:
@@ -529,11 +535,11 @@ def _dibujar_banner_fase(
             anchor="mm",
         )
     elif t < 36.0:
-        # 24–36 s: Se completa el árbol y se enciende entero.
+        # 24–36 s: Bucle abierto al entrar al cierre del tronco y estado completo al encenderse todo.
         titulo = (
             "Árbol completo · todas comprobadas"
             if encendidas == total
-            else "Completando la copa y el tronco"
+            else "Falta una especial: la del tronco"
         )
         dibujar_texto_plano(
             draw,
@@ -554,7 +560,7 @@ def _dibujar_banner_fase(
             anchor="mm",
         )
     elif t < 39.0:
-        # 36–39 s: Veredicto (primera cifra: conteo medido).
+        # 36–39 s: Veredicto que cumple la promesa inicial (conteo medido único en plano).
         draw.rounded_rectangle(
             (110, 214, ANCHO - 110, 366),
             radius=24,
@@ -565,7 +571,7 @@ def _dibujar_banner_fase(
         dibujar_texto_plano(
             draw,
             (ANCHO / 2.0, 248),
-            "VEREDICTO FINAL",
+            "VEREDICTO · TODAS VERDADERAS",
             22,
             COLOR_DORADO,
             peso="Bold",
@@ -813,23 +819,25 @@ def renderizar_fotograma(
                 width=2,
             )
 
-    # Estrella en la cima del árbol (se enciende al 100% cuando se completan los 56 nodos).
-    brillo_estrella = 0.25 + 0.75 * _suavizar((t - 29.0) / 0.8)
+    # Estrella en la cima unida a la identidad de Euler (se ilumina con id=1 y pulsa al completarse los 56 nodos).
+    brillo_estrella = 0.28 + 0.50 * _suavizar((t - 0.55) / 0.38) + 0.22 * _suavizar((t - 29.0) / 0.8)
     pulso_estrella = 1.0 + 0.08 * math.sin(2.0 * math.pi * 0.9 * t) if t >= 29.0 else 1.0
     if brillo_estrella > 0.3:
-        r_glow = 78.0 * pulso_estrella
+        r_glow = 86.0 * pulso_estrella
         draw_brillos.ellipse(
-            (540 - r_glow, 420 - r_glow, 540 + r_glow, 420 + r_glow),
-            fill=(*COLOR_DORADO, int(110 * brillo_estrella)),
+            (540 - r_glow, 434 - r_glow, 540 + r_glow, 434 + r_glow),
+            fill=(*COLOR_DORADO, int(125 * brillo_estrella)),
         )
-    color_est_fill = _mezclar_color((70, 58, 36), COLOR_DORADO_BRILLO, brillo_estrella)
-    color_est_borde = _mezclar_color((115, 92, 52), COLOR_MARFIL, brillo_estrella)
+    color_est_fill = _mezclar_color((88, 72, 42), COLOR_DORADO_BRILLO, brillo_estrella)
+    color_est_borde = _mezclar_color((140, 114, 62), COLOR_MARFIL, brillo_estrella)
+    # Conector dorado vertical que une la estrella (cy=418) con la placa de Euler (fila 0, cy=496).
+    draw_nodos.line((540, 436, 540, 460), fill=(*color_est_fill, 245), width=6)
     _dibujar_estrella(
         draw_nodos,
         540.0,
-        420.0,
-        42.0 * pulso_estrella,
-        18.0 * pulso_estrella,
+        418.0,
+        44.0 * pulso_estrella,
+        19.0 * pulso_estrella,
         (*color_est_fill, 255),
         (*color_est_borde, 255),
     )
@@ -849,25 +857,43 @@ def renderizar_fotograma(
         else:
             intensidad_pulso = 0.90 + 0.10 * parpadeo
 
-        if nodo.estilo_luz == "dorado":
+        if nodo.ecuacion.id == 1:
+            # La identidad de Euler forma parte de la estrella: siempre legible y destacada en dorado.
+            fondo_apagado = (44, 35, 18)
+            borde_apagado = (132, 106, 50)
+            texto_apagado = (194, 164, 96)
+            fondo_on = COLOR_DORADO
+            borde_on = COLOR_DORADO_BRILLO
+            texto_on = COLOR_CARBON_OSCURO
+            glow_on = COLOR_DORADO_BRILLO
+        elif nodo.estilo_luz == "dorado":
+            fondo_apagado = COLOR_APAGADO_FONDO
+            borde_apagado = COLOR_APAGADO_BORDE
+            texto_apagado = COLOR_APAGADO_TEXTO
             fondo_on = (44, 34, 18)
             borde_on = COLOR_DORADO_BRILLO
-            texto_on = COLOR_DORADO_BRILLO if nodo.ecuacion.id == 1 else COLOR_MARFIL
+            texto_on = COLOR_MARFIL
             glow_on = COLOR_DORADO
         elif nodo.estilo_luz == "vino":
+            fondo_apagado = COLOR_APAGADO_FONDO
+            borde_apagado = COLOR_APAGADO_BORDE
+            texto_apagado = COLOR_APAGADO_TEXTO
             fondo_on = (56, 12, 26)
             borde_on = COLOR_VINO_BRILLO
             texto_on = COLOR_MARFIL
             glow_on = COLOR_VINO_BRILLO
         else:
+            fondo_apagado = COLOR_APAGADO_FONDO
+            borde_apagado = COLOR_APAGADO_BORDE
+            texto_apagado = COLOR_APAGADO_TEXTO
             fondo_on = (52, 16, 24)
             borde_on = COLOR_DORADO
             texto_on = COLOR_DORADO_BRILLO
             glow_on = COLOR_DORADO
 
-        fondo_act = _mezclar_color(COLOR_APAGADO_FONDO, fondo_on, progreso)
-        borde_act = _mezclar_color(COLOR_APAGADO_BORDE, borde_on, progreso)
-        texto_act = _mezclar_color(COLOR_APAGADO_TEXTO, texto_on, progreso)
+        fondo_act = _mezclar_color(fondo_apagado, fondo_on, progreso)
+        borde_act = _mezclar_color(borde_apagado, borde_on, progreso)
+        texto_act = _mezclar_color(texto_apagado, texto_on, progreso)
 
         if destello > 0.02:
             borde_act = _mezclar_color(borde_act, COLOR_MARFIL, destello * 0.65)
@@ -901,7 +927,7 @@ def renderizar_fotograma(
             nodo.ecuacion.texto,
             nodo.tamano_fuente,
             (*texto_act, 255),
-            peso="SemiBold",
+            peso="ExtraBold" if nodo.ecuacion.id == 1 else "SemiBold",
         )
 
     # Difumina la capa de brillos una sola vez por fotograma para lograr halo realista.

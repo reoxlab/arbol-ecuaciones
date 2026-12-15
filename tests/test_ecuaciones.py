@@ -56,6 +56,8 @@ def test_catalogo_completo_y_unico() -> None:
     assert len(tronco) == 6
     assert {eq.fila for eq in copa} == set(range(0, 11))
     assert {eq.fila for eq in tronco} == {11, 12}
+    assert any(eq.fila == 0 and eq.texto == "e^{iπ} + 1 = 0" for eq in copa)
+    assert any(eq.texto == "45² + 1 = 2026" for eq in tronco)
 
 
 @pytest.mark.parametrize("ecuacion", _CATALOGO, ids=_etiqueta_ecuacion)
